@@ -22,14 +22,14 @@ baseurl                  : "" # the subpath of your site, e.g. "/blog"
 #               Additional customization can be done by editing /_includes/author-profile.html
 author:
   # Biographic information
-  avatar           : "3.png"
+  avatar           : "jiawei-ren.jpg"
   name             : "Jiawei Ren"
   pronouns         : # example: "she/her"  
-  bio              : "Master’s student in Computer Science at UCSD."
-  location         : "La Jolla, CA"
-  employer         : "UC San Diego"
+  bio              : "PhD student at the University of Wisconsin–Madison."
+  location         : "Madison, WI"
+  employer         : "University of Wisconsin–Madison"
   uri              : # URL
-  email            : "jir015@ucsd.edu" 
+  email            : "rjw0238@gmail.com"
 
   # Academic websites
   academia         : # URL
@@ -157,9 +157,14 @@ analytics:
 # Reading Files
 include:
   - .htaccess
-  - _pages
   - files
 exclude:
+  - Jiawei_Resume.pdf
+  - _posts
+  - talkmap
+  - markdown_generator
+  - README.md
+  - CONTRIBUTING.md
   - "*.sublime-project"
   - "*.sublime-workspace"
   - .asset-cache
@@ -216,16 +221,16 @@ kramdown:
 # These settings control the types of collections used by the template
 collections:
   teaching:
-    output: true
+    output: false
     permalink: /:collection/:path/
   publications:
-    output: true
+    output: false
     permalink: /:collection/:path/
   portfolio:
-    output: true
+    output: false
     permalink: /:collection/:path/
   talks:
-    output: true
+    output: false
     permalink: /:collection/:path/
 
 

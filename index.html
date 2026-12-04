@@ -1,0 +1,54 @@
+---
+layout: profile
+permalink: /
+redirect_from:
+  - /about/
+  - /about.html
+---
+<section id="about" class="hero" aria-labelledby="name">
+  <div>
+    <h1 id="name">Jiawei Ren</h1>
+    <p>I am a PhD student in Computer Science at the <a href="https://www.wisc.edu/">University of Wisconsin–Madison</a>, working with <a href="https://junjiehu.github.io/">Junjie Hu</a>. My research interests include continual learning, agentic systems, and embodied AI.</p>
+    <p>I received my MS in Computer Science from UC San Diego, where I was advised by <a href="https://lianhui.ucsd.edu/">Lianhui Qin</a> and <a href="https://zhiting.ucsd.edu/">Zhiting Hu</a>. Before that, I earned my BEng in Software Engineering at Tsinghua University.</p>
+    <div class="links">
+      <a href="{{ '/assets/cv.pdf' | relative_url }}"><span class="icon-file" aria-hidden="true"></span>CV</a>
+      <a href="mailto:{{ site.author.email }}"><span class="icon-email" aria-hidden="true"></span>Email</a>
+      <a href="{{ site.author.googlescholar }}"><span class="ai ai-google-scholar" aria-hidden="true"></span>Google Scholar</a>
+      <a href="https://github.com/{{ site.author.github }}"><span class="icon-github" aria-hidden="true"></span>GitHub</a>
+      <a href="{{ site.author.linkedin }}"><span class="icon-linkedin" aria-hidden="true"></span>LinkedIn</a>
+    </div>
+  </div>
+  <img class="portrait" width="910" height="683" src="{{ '/images/jiawei-ren.jpg' | relative_url }}" alt="Jiawei Ren by the ocean at sunset">
+</section>
+<section id="education" class="section education">
+  <h2>Education</h2>
+  <dl>
+    <div><dt>University of Wisconsin–Madison</dt><dd>PhD in Computer Science · 2026–</dd></div>
+    <div><dt>University of California San Diego</dt><dd>MS in Computer Science · 2024–2026</dd></div>
+    <div><dt>Tsinghua University</dt><dd>BEng in Software Engineering · 2020–2024</dd></div>
+  </dl>
+</section>
+<section id="publications" class="section">
+  <div class="section-heading"><h2>Publications</h2><p>* Equal contribution</p></div>
+  {% assign featured = site.publications | where_exp: 'paper', 'paper.featured_order' | sort: 'featured_order' %}
+  {% assign remaining = site.publications | where_exp: 'paper', 'paper.featured_order == nil' | sort: 'date' | reverse %}
+  {% assign papers = featured | concat: remaining %}
+  {% for paper in papers %}
+    <article class="paper">
+      {% if paper.venue %}
+        <p class="venue">{% if paper.kind %}<strong>{{ paper.kind }}</strong> · {% endif %}{{ paper.venue }}{% if paper.distinction %} · <mark>{{ paper.distinction }}</mark>{% endif %}</p>
+      {% endif %}
+      <h3><a {% if paper.paperurl %}href="{{ paper.paperurl }}"{% else %}role="link" aria-disabled="true"{% endif %}>{{ paper.title | escape }}</a></h3>
+      <p class="authors">{{ paper.authors }}</p>
+      {% if paper.projecturl or paper.github_repo %}
+        <div class="paper-links">
+          {% if paper.projecturl %}<a href="{{ paper.projecturl }}">Project website</a>{% endif %}
+          {% if paper.github_repo %}
+            <a href="https://github.com/{{ paper.github_repo }}">GitHub</a>
+            <a href="https://github.com/{{ paper.github_repo }}/stargazers"><img src="https://img.shields.io/github/stars/{{ paper.github_repo }}?style=social" height="20" alt="{{ paper.github_repo }} stars on GitHub"></a>
+          {% endif %}
+        </div>
+      {% endif %}
+    </article>
+  {% endfor %}
+</section>

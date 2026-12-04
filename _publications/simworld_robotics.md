@@ -3,7 +3,7 @@ title: "SimWorld-Robotics: Synthesizing Photorealistic and Dynamic Urban Environ
 collection: publications
 permalink: /publication/simworld-robotics/
 venue: NeurIPS 2025
-paperurl: https://simworld.org/
+paperurl: https://papers.neurips.cc/paper_files/paper/2025/hash/4a81c1aad3064fb8243b8938a49ecca0-Abstract-Conference.html
 authors: Yan Zhuang, <strong>Jiawei Ren</strong>*, Xiaokang Ye*, Jianzhi Shen, Ruixuan Zhang, Tianai Yue, Muhammad Faayez, Xuhong He, Ziqiao Ma, Lianhui Qin, Zhiting Hu, Tianmin Shu
 date: 2025-09-01
 ---
